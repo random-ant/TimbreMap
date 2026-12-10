@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timbre Map</title>
+<link rel="stylesheet" href="browser/style.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div>
+      <h1>Timbre Map<span>.</span></h1>
+      <p>Trace a path between sounds and hear how their timbre changes.</p>
+    </div>
+    <button id="stop" type="button" disabled>■ &nbsp;Stop audio</button>
+  </header>
+  <div class="layout">
+    <section class="panel map-panel" aria-labelledby="map-heading">
+      <div class="section-title"><h2 id="map-heading">Latent space</h2><span>2D VAE</span></div>
+      <div class="endpoints">
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 584 442" role="group" aria-label="Latent space map. Click the map to audition or drag the diamond to bend the path.">
+          <g id="grid"></g>
+          <g id="cloud"></g>
+          <path id="reference"></path>
+          <path id="curve"></path>
+          <g id="anchors"></g>
+          <g id="markers"></g>
+          <circle id="probe" r="9" visibility="hidden"></circle>
+          <g id="handle" role="button" tabindex="0" aria-label="Path midpoint. Use arrow keys to move and Enter to audition.">
+            <circle r="18" fill="transparent"></circle>
+            <path d="M 0,-9 9,0 0,9 -9,0 Z"></path>
+          </g>
+        </svg>
+      </div>
+      <div class="route-bar">
+        <div id="routes" role="group" aria-label="Path shape">
+          <button type="button" data-route="straight">Straight</button>
+          <button type="button" data-route="pitch">Pitch first</button>
+          <button type="button" data-route="soften">Soften first</button>
+        </div>
+        <span id="distance"></span>
+      </div>
+      <p class="hint">Drag the diamond to bend the path. Click the map to hear any location.</p>
+    </section>
+    <aside class="sidebar">
+      <section class="panel spectrum-panel" aria-labelledby="spectrum-heading">
+        <div class="section-title"><h2 id="spectrum-heading">Spectrum</h2></div>
+        <div class="spectrum-controls">
+          <strong id="sound-name"></strong>
+          <div class="toggle" role="group" aria-label="Spectrum window">
+            <button id="attack" type="button" aria-pressed="true">Attack</button>
+            <button id="body" type="button" aria-pressed="false">Body</button>
+          </div>
+        </div>
+        <svg id="spectrum" viewBox="0 0 350 157" role="img" aria-label="Frequency spectrum with a logarithmic frequency axis and level in dBFS">
+          <g id="spectrum-head"></g>
+          <path id="spectrum-fill"></path>
+          <path id="spectrum-line"></path>
+        </svg>
+        <dl class="readouts">
+          <div><dt>Attack time</dt><dd id="attack-value"></dd></div>
+          <div><dt>Pitch mix <span>(control)</span></dt><dd id="pitch-value"></dd></div>
+        </dl>
+      </section>
+      <section class="panel listening" aria-labelledby="listening-heading">
+        <div class="section-title"><h2 id="listening-heading">Listening test</h2><button id="sequence" type="button" class="primary">▶ &nbsp;Play path</button></div>
+        <p class="hint">Five steps, equally spaced along the path.</p>
+        <div id="step-buttons" role="group" aria-label="Individual steps"></div>
+        <p class="hint pair-label">Replay adjacent pairs</p>
+        <div id="pair-buttons" role="group" aria-label="Adjacent pairs"></div>
+        <label class="judgment">Biggest audible jump
+          <select id="judgment">
+            <option value="">Choose a pair</option>
+            <option value="1">1 → 2</option>
+            <option value="2">2 → 3</option>
+            <option value="3">3 → 4</option>
+            <option value="4">4 → 5</option>
+            <option value="tie">No clear winner</option>
+          </select>
+        </label>
+        <details>
+          <summary>Compare original and reconstruction</summary>
+          <div class="compare-row">
+            <select id="preset-source" aria-label="Preset to compare"></select>
+            <button id="original" type="button">Original</button>
+            <button id="reconstruction" type="button">Rebuilt</button>
+          </div>
+        </details>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <span id="status" role="status">Ready to play</span>
+    <span>Fixed pitch for pitched voices · K-weighted level matching</span>
+  </footer>
+</main>
+<script src="browser/model-data.js"></script>
+<script src="browser/dom.js"></script>
+<script src="browser/decoder.js"></script>
+<script src="browser/synthesis.js"></script>
+<script src="browser/path.js"></script>
+<script src="browser/spectrum.js"></script>
+<script src="browser/playback.js"></script>
+<script src="browser/map.js"></script>
+<script src="browser/app.js"></script>
+</body>
+</html>
