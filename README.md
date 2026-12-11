@@ -7,11 +7,12 @@ Open **index.html** in your browser. Keep the `recorded/` and `browser/` folders
 | To | Use |
 | --- | --- |
 | Choose instruments | Use the checkboxes under **Instruments**. To isolate a pair, click **Clear selection**, then check the two you want. |
-| Change pitch | Move the **Concert pitch** slider by semitones. With **Follow pitch** checked, the slider also plays the selected instrument. Click a piano key to jump to its pitch and hear all available checked instruments together. |
+| Change pitch | Move the **Concert pitch** slider by semitones. With **Follow pitch** checked, the slider also plays the selected instrument. Click a piano key to jump to its pitch and hear all available checked pitched instruments together. |
 | Hear one recording | Click its dot or the play button beside its name. The faint line traces that instrument across pitches. Its dot disappears wherever a recording is unavailable. |
 | Compare at one pitch | **Compare sounds** plays the checked recordings in sequence and crossfades between them. The moving ring tracks the blend between consecutive instruments. |
-| Compare across pitches | **Compare across ranges** plays the available checked instruments together on each note of an ascending major scale. The lowest selected pitched recording sets the tonic. Tonics last twice as long, and the scale goes no higher than E7. |
-| Inspect the map | Adjust **Map zoom** and drag the background to pan. Drag the lower-right grip to change the grid height. With the grip focused, use the up/down arrows to resize or Home to restore automatic sizing. The yellow snare at (0, 0) plays the same unpitched hit throughout. |
+| Compare across pitches | **Major scale from lowest note** plays the available checked pitched instruments together on each note of an ascending major scale. The lowest selected pitched recording sets the tonic. Adjacent recordings crossfade as the dots move, leaving short trails in each instrument's color. Tonics last twice as long, and the scale goes no higher than E7. |
+| Ascend from the current pitch | Set the slider or click a piano key, then choose **Chromatic from current note**. It steps upward by semitones at an even pace through E7, skipping notes with no checked pitched recording. Click the active scale button to stop. |
+| Inspect the map | Adjust **Map zoom** and drag the background to pan. Drag the lower-right grip to change the grid height. With the grip focused, use the up/down arrows to resize or Home to restore automatic sizing. The yellow snare at (0, 0) stays visible when checked and silent during pitch changes and scales. Click its dot to hear the hit. |
 | Follow playback | Watch the **Playback spectrum** to see how estimated energy shifts between low and high frequencies. Use **Stop audio** to end playback. |
 
 ### Edit a recording path

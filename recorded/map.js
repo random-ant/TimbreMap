@@ -77,6 +77,7 @@ const trajectory = svg("path", {
   "pointer-events": "none",
 });
 
+const trailLayer = svg("g", {"pointer-events":"none", "aria-hidden":"true"});
 const nameLayer = svg("g", {class: "map-names", "pointer-events": "none"});
 let labelFrame;
 
@@ -124,7 +125,7 @@ function placeNames() {
 
 function followMovingDots() {
   cancelAnimationFrame(labelFrame);
-  const finish = performance.now() + 260;
+  const finish = performance.now() + (scalePlaying ? scaleFadeMs + 40 : 260);
   function frame() {
     placeNames();
     if (performance.now() < finish) labelFrame = requestAnimationFrame(frame);
@@ -136,6 +137,8 @@ function stop() {
   runId++;
   el("play-path").textContent = "Play 10 steps";
   scalePlaying = false;
+  grid.classList.remove("scale-transition");
+  trailLayer.replaceChildren();
   comparingSounds = false;
   comparisonAbort?.abort();
   cancelAnimationFrame(blendFrame);
@@ -144,7 +147,8 @@ function stop() {
   blendDot.style.display = "none";
   el("sound-compare").textContent = "Compare sounds";
   clearTimeout(scaleTimer);
-  el("scale-play").textContent = "Compare across ranges";
+  el("scale-play").textContent = "Major scale from lowest note";
+  el("chromatic-play").textContent = "Chromatic from current note";
   stopClip();
 }
 
@@ -189,6 +193,7 @@ async function playClip(code) {
 function render() {
   window.refreshRecordingPath?.();
   const pitch = +slider.value;
+  el("chromatic-play").disabled = !comparisonSequence(pitch).length;
   highlightKey(pitch);
   el("note").textContent = noteName(pitch);
   slider.setAttribute("aria-valuetext", noteName(pitch));
@@ -266,7 +271,7 @@ selected = mapNotes.find(note => note.pitch === +slider.value)?.code;
 slider.addEventListener("input", () => {
   stop();
   render();
-  if (selected && el("follow").checked) {
+  if (selected && !instruments.get(selected).hit && el("follow").checked) {
     pitchTimer = setTimeout(() => audition(selected), 80);
   }
 });
@@ -292,7 +297,7 @@ for (const [id, checked] of [["select-all", true], ["select-none", false]]) {
 }
 
 const majorDegrees = [0, 2, 4, 5, 7, 9, 11];
-function comparisonSequence() {
+function comparisonSequence(startPitch) {
   const voices = Object.values(families).flatMap(Object.keys)
     .filter(code => instruments.get(code).checkbox.checked);
   
@@ -301,12 +306,16 @@ function comparisonSequence() {
   const tonic = Math.min(...available);
   const end = Math.min(100, Math.max(...available)); // E7 ceiling
   const sequence = [];
-  for (let pitch = tonic; pitch <= end; pitch++) {
-    if (!majorDegrees.includes((pitch - tonic) % 12)) continue;
-    const notes = notesAt(pitch);
-    if (notes.some(note => note !== snareHit)) sequence.push({pitch, notes});
+  for (let pitch = startPitch ?? tonic; pitch <= end; pitch++) {
+    if (startPitch === undefined && !majorDegrees.includes((pitch - tonic) % 12)) continue;
+    const notes = pitchedNotesAt(pitch);
+    if (notes.length) sequence.push({pitch, notes});
   }
   return sequence;
+}
+
+function pitchedNotesAt(pitch) {
+  return notesAt(pitch).filter(note => Number.isInteger(note.pitch));
 }
 
 function notesAt(pitch) {
@@ -346,7 +355,8 @@ function playbackError(run) {
 
 // Stretch comparison previews while preserving their recorded concert pitch.
 const comparisonRate = 0.5;
-const beatMs = 1300;
+const beatMs = 1100;
+const scaleFadeMs = 320;
 
 function slowPreview(audio) {
   audio.preservesPitch = true;
@@ -419,9 +429,9 @@ async function auditionPitch(pitch) {
   stop();
   slider.value = pitch;
   render();
-  const notes = notesAt(pitch);
+  const notes = pitchedNotesAt(pitch);
   if (!notes.length) {
-    el("playing").textContent = "No checked instrument has a recording at " + noteName(pitch) + ".";
+    el("playing").textContent = "No checked pitched instrument has a recording at " + noteName(pitch) + ".";
     return;
   }
   comparisonAbort = new AbortController();
@@ -444,34 +454,87 @@ function playTogether(players, slow) {
   }));
 }
 
-function startScale() {
+// Match the marker's linear movement to the crossfade between the two recorded pitches.
+function crossfadeScale(outgoing, incoming, fromNotes, toNotes) {
+  const start = performance.now();
+  const moving = [];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const note of toNotes) {
+      const from = fromNotes.find(prior => prior.code === note.code);
+      if (!from) continue;
+      const item = instruments.get(note.code);
+      moving.push({item, x:plotX(from.xy[0]), y:plotY(from.xy[1])});
+    }
+  }
+  let lastTrail = start;
+  function frame(now) {
+    const amount = Math.max(0, Math.min(1, (now - start) / scaleFadeMs));
+    for (const audio of outgoing) audio.volume = (1 - amount) / outgoing.length;
+    for (const audio of incoming) audio.volume = amount / incoming.length;
+    if (now - lastTrail >= 40 || amount === 1) {
+      for (const point of moving) {
+        const position = new DOMMatrix(getComputedStyle(point.item.marker).transform);
+        const segment = svg("path", {
+          d:"M" + point.x + " " + point.y + " L" + position.e + " " + position.f,
+          stroke:point.item.color, "stroke-width":2, "stroke-linecap":"round"
+        }, trailLayer);
+        segment.animate([{opacity:.8}, {opacity:0}], {duration:550, fill:"forwards"})
+          .onfinish = () => segment.remove();
+        point.x = position.e;
+        point.y = position.f;
+      }
+      lastTrail = now;
+    }
+    if (amount < 1) {
+      blendFrame = requestAnimationFrame(frame);
+    } else {
+      for (const audio of outgoing) {
+        audio.pause();
+        comparisonPlayers.delete(audio);
+      }
+    }
+  }
+  blendFrame = requestAnimationFrame(frame);
+}
+
+function startScale(buttonId) {
   stop();
-  const sequence = comparisonSequence();
+  const chromatic = buttonId === "chromatic-play";
+  const sequence = comparisonSequence(chromatic ? +slider.value : undefined);
   if (!sequence.length) return;
   const tonic = sequence[0].pitch;
-  scalePlaying = true;
+  scalePlaying = buttonId;
   comparisonAbort = new AbortController();
   const run = runId;
-  el("scale-play").textContent = "Stop scale";
+  el(buttonId).textContent = chromatic ? "Stop chromatic scale" : "Stop major scale";
+
+  let previousPlayers = [];
+  let previousNotes = [];
+  grid.style.setProperty("--scale-fade", scaleFadeMs + "ms");
 
   async function step(index) {
     if (run !== runId) return;
-    if (index === sequence.length) {
-      stop();
-      return;
-    }
+    if (index === sequence.length) return stop();
     const {pitch, notes} = sequence[index];
-    for (const audio of comparisonPlayers) audio.pause();
-    comparisonPlayers.clear();
     try {
       const players = await preparePlayers(notes, comparisonAbort.signal);
       if (run !== runId) return;
+      const transitioning = previousPlayers.length > 0;
+      await Promise.all(players.map(audio => {
+        slowPreview(audio);
+        audio.volume = transitioning ? 0 : 1 / players.length;
+        return audio.play();
+      }));
+      if (run !== runId) return;
+      grid.classList.toggle("scale-transition", transitioning);
       slider.value = pitch;
       render();
-      el("playing").textContent = noteName(pitch) + " · " + notes.map(note => note.name).join(", ");
-      await playTogether(players, true);
-      const duration = (pitch - tonic) % 12 === 0 ? 2 * beatMs : beatMs;
-      if (run === runId) scaleTimer = setTimeout(() => step(index + 1), duration);
+      el("playing").textContent = noteName(pitch) + " \u00b7 " + notes.map(note => note.name).join(", ");
+      if (transitioning) crossfadeScale(previousPlayers, players, previousNotes, notes);
+      previousPlayers = players;
+      previousNotes = notes;
+      const duration = !chromatic && (pitch - tonic) % 12 === 0 ? 2 * beatMs : beatMs;
+      scaleTimer = setTimeout(() => step(index + 1), duration);
     } catch {
       playbackError(run);
     }
@@ -483,10 +546,12 @@ el("sound-compare").addEventListener("click", () => {
   if (comparingSounds) stop();
   else compareSounds();
 });
-el("scale-play").addEventListener("click", () => {
-  if (scalePlaying) stop();
-  else startScale();
-});
+for (const id of ["scale-play", "chromatic-play"]) {
+  el(id).addEventListener("click", () => {
+    if (scalePlaying === id) stop();
+    else startScale(id);
+  });
+}
 el("stop").addEventListener("click", stop);
 player.addEventListener("ended", () => { el("playing").textContent = ""; });
 updateSelection();

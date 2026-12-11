@@ -10,7 +10,7 @@
 <body><main>
   <header class="masthead"><div>
     <h1>Recorded note map<span>.</span></h1>
-    <p>Move the slider to change pitch. Click a dot to hear one instrument, or a piano key to hear the checked instruments together.</p>
+    <p>Move the slider to change pitch. Click a dot to hear one instrument, or a piano key to hear the checked pitched instruments together.</p>
   </div></header>
   <div class="layout">
     <section class="panel">
@@ -19,7 +19,8 @@
       <div class="limits"><span id="low"></span><span id="high"></span></div>
       <div id="piano-scroll"><div id="piano" role="group" aria-label="Concert pitch piano"></div></div>
       <button id="sound-compare" type="button">Compare sounds</button>
-      <button id="scale-play" type="button">Compare across ranges</button>
+      <button id="scale-play" type="button">Major scale from lowest note</button>
+      <button id="chromatic-play" type="button">Chromatic from current note</button>
       <span class="hint" id="scale-info" aria-live="polite"></span>
       <details id="path-editor"><summary>Edit recording path</summary>
         <label>From <select id="path-from"></select></label>
@@ -37,11 +38,11 @@
         <canvas id="recorded-spectrum" width="800" height="110" aria-label="Estimated playback spectrum from 40 Hz to 10 kHz"></canvas>
         <div class="limits"><span>40 Hz</span><span>160 Hz</span><span>630 Hz</span><span>2.5 kHz</span><span>10 kHz</span></div>
       </figure>
-      <p class="hint">Both axes are centered on the recorded snare hit. Select Snare drum to hear the same hit at any pitch. Instruments fade out where a note is unavailable.</p>
+      <p class="hint">Both axes are centered on the recorded snare hit. The snare stays silent as you change pitch or play a scale. Click its dot to hear it. Instruments fade out where a note is unavailable.</p>
     </section>
     <section class="panel">
       <h2>Instruments</h2>
-      <p class="hint">Compare sounds blends recordings at the current pitch. The ring shows their mix: halfway between two dots gives each recording 50% gain. Compare across ranges plays them together on each scale note. Use ▶ to audition an available note.</p>
+      <p class="hint">Compare sounds blends recordings at the current pitch. The ring shows their mix: halfway between two dots gives each recording 50% gain. Use either scale button to compare the checked pitched instruments as they ascend. Use ▶ to audition an available note.</p>
       <button id="select-all" type="button">Select all</button>
       <button id="select-none" type="button">Clear selection</button>
       <div id="instruments"></div>

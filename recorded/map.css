@@ -80,3 +80,7 @@ nav {margin-bottom:6px}
   color:var(--cyan); background:var(--panel); cursor:ns-resize; touch-action:none; user-select:none;
 }
 #resize-grid:focus-visible {outline:2px solid white; outline-offset:1px}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scale-transition .instrument-point {transition:transform var(--scale-fade) linear, opacity var(--scale-fade) linear}
+}
