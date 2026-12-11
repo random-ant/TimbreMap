@@ -2,6 +2,26 @@
 
 Open **Timbre-Map.html** in Chrome, Edge, or Firefox. Keep it alongside the `browser/` folder. The app runs offline without a server or installs. It starts on the Snare → Piano path. All six presets are synthesized from harmonic partials, shaped noise, and short resonant modes. The tonal layer uses C4 throughout.
 
+## Recorded note map
+
+Open **Recorded-Map.html** or choose **Explore the recorded note map** on the main page. Select an instrument and move the concert-pitch slider by semitones. The faint line traces that instrument's recorded notes in ascending pitch order. Faded instrument buttons indicate notes outside the available recordings. Follow pitch auditions the selected instrument as you move the slider.
+
+The alternate grid fits one two-dimensional variational autoencoder to recordings from all 14 TinySOL instruments. One clip represents each instrument and pitch, preferring mezzo-forte, then an unretuned take within that preference. TinySOL includes some pitch-corrected or transposed source files. Each point uses the encoder mean. Instrument labels and MIDI notes select the recordings displayed and do not enter the encoder.
+
+The 19 standardized inputs are log attack duration and two sets of spectral descriptors (first 80 ms and 80–400 ms after detected onset). Each set contains log spectral centroid, log spectral flatness, and log energy fractions in seven frequency bands. The axes have equal scale and remain fixed across pitches. Distances summarize this fitted feature space; perceptual similarity has not been evaluated. Playback uses excerpts of the actual recordings, trimmed at onset, downsampled to 22.05 kHz and faded at the end.
+
+The browser uses the precomputed coordinates and local clips in the recorded folder. To retrain using the original metadata CSV and compressed archive from [TinySOL v5](https://zenodo.org/records/3685331), install the project's Python requirements and run:
+
+```powershell
+python recorded/train_map.py "path/to/TinySOL_metadata.csv" "path/to/TinySOL.tar.gz"
+```
+
+TinySOL was created by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz. The recordings were originally made at IRCAM. The adapted previews are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Iowa piano
+
+Piano uses the 86 mezzo-forte Iowa recordings (B0–C8 by source filename). Each note is projected with the saved TinySOL feature scaler and encoder. The browser loads the exported piano coordinates and previews locally. To regenerate them after retraining, put the original AIFFs in `recorded/sources/iowa-piano/mf/`, install the optional Python package `soundfile`, then run `python recorded/import_piano.py`. [University of Iowa piano recording mirror](https://huggingface.co/datasets/sondalex/university-iowa-piano-samples)
+
 ## Run the listening test
 
 1. Choose **Straight** and play the path. The five numbered steps include both endpoints and divide the curve into four equal arc-length intervals.

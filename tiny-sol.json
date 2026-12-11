@@ -1,0 +1,246 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2020-02-24T04:13:05.394649+00:00",
+  "custom_fields": {},
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "files": {
+    "count": 2,
+    "enabled": true,
+    "entries": {
+      "TinySOL.tar.gz": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:36030a7fe389da86c3419e5ee48e3b7f",
+        "ext": "gz",
+        "id": "0ffe54c2-c21e-40ad-8d2c-5829f5183ee4",
+        "key": "TinySOL.tar.gz",
+        "links": {
+          "content": "https://zenodo.org/api/records/3685367/files/TinySOL.tar.gz/content",
+          "self": "https://zenodo.org/api/records/3685367/files/TinySOL.tar.gz"
+        },
+        "metadata": null,
+        "mimetype": "application/gzip",
+        "size": 1026917185,
+        "storage_class": "L"
+      },
+      "TinySOL_metadata.csv": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:a86c9bb115f69e61f2f25872e397fc4a",
+        "ext": "csv",
+        "id": "fdebd6f0-c1d1-40ad-b3f0-8c69a8a9a80e",
+        "key": "TinySOL_metadata.csv",
+        "links": {
+          "content": "https://zenodo.org/api/records/3685367/files/TinySOL_metadata.csv/content",
+          "self": "https://zenodo.org/api/records/3685367/files/TinySOL_metadata.csv"
+        },
+        "metadata": null,
+        "mimetype": "text/csv",
+        "size": 317576,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 1027234761
+  },
+  "id": "3685367",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://zenodo.org/api/records/3685367/access",
+    "access_grants": "https://zenodo.org/api/records/3685367/access/grants",
+    "access_links": "https://zenodo.org/api/records/3685367/access/links",
+    "access_request": "https://zenodo.org/api/records/3685367/access/request",
+    "access_users": "https://zenodo.org/api/records/3685367/access/users",
+    "communities": "https://zenodo.org/api/records/3685367/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/3685367/communities-suggestions",
+    "doi": "https://doi.org/10.5281/zenodo.3685367",
+    "draft": "https://zenodo.org/api/records/3685367/draft",
+    "file_modification": "https://zenodo.org/api/records/3685367/file-modification",
+    "files": "https://zenodo.org/api/records/3685367/files",
+    "latest": "https://zenodo.org/api/records/3685367/versions/latest",
+    "latest_html": "https://zenodo.org/records/3685367/latest",
+    "media_files": "https://zenodo.org/api/records/3685367/media-files",
+    "parent": "https://zenodo.org/api/records/3632192",
+    "parent_doi": "https://doi.org/10.5281/zenodo.3632192",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3632192",
+    "parent_html": "https://zenodo.org/records/3632192",
+    "preview_html": "https://zenodo.org/records/3685367?preview=1",
+    "quota_increase": "https://zenodo.org/api/records/3685367/quota-increase",
+    "request_deletion": "https://zenodo.org/api/records/3685367/request-deletion",
+    "requests": "https://zenodo.org/api/records/3685367/requests",
+    "reserve_doi": "https://zenodo.org/api/records/3685367/draft/pids/doi",
+    "self": "https://zenodo.org/api/records/3685367",
+    "self_doi": "https://doi.org/10.5281/zenodo.3685367",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3685367",
+    "self_html": "https://zenodo.org/records/3685367",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:3685367/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:3685367/sequence/default",
+    "versions": "https://zenodo.org/api/records/3685367/versions"
+  },
+  "media_files": {
+    "count": 0,
+    "enabled": false,
+    "entries": {},
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "creators": [
+      {
+        "person_or_org": {
+          "family_name": "Carmine Emanuele",
+          "name": "Carmine Emanuele",
+          "type": "personal"
+        }
+      },
+      {
+        "person_or_org": {
+          "family_name": "Daniele Ghisi",
+          "name": "Daniele Ghisi",
+          "type": "personal"
+        }
+      },
+      {
+        "person_or_org": {
+          "family_name": "Vincent Lostanlen",
+          "identifiers": [
+            {
+              "identifier": "0000-0003-0580-1651",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Vincent Lostanlen",
+          "type": "personal"
+        }
+      },
+      {
+        "person_or_org": {
+          "family_name": "Fabien L\u00e9vy",
+          "name": "Fabien L\u00e9vy",
+          "type": "personal"
+        }
+      },
+      {
+        "person_or_org": {
+          "family_name": "Joshua Fineberg",
+          "name": "Joshua Fineberg",
+          "type": "personal"
+        }
+      },
+      {
+        "person_or_org": {
+          "family_name": "Yan Maresz",
+          "name": "Yan Maresz",
+          "type": "personal"
+        }
+      }
+    ],
+    "description": "<p>TinySOL<br>\n=======<br>\nVersion 6.0, February 2020.<br>\n&nbsp;</p>\n\n<p>&nbsp;</p>\n\n<p>Created By<br>\n--------------</p>\n\n<p>Carmine-Emanuele Cella (1), Daniele Ghisi (1), Vincent Lostanlen (2), Fabien L&eacute;vy (3), Joshua Fineberg (4), Yan Maresz (5)<br>\n<br>\n(1): UC Berkeley<br>\n(2): New York University<br>\n(3): Columbia University<br>\n(4): Boston University<br>\n(5): Conservatoire de Paris</p>\n\n<p>&nbsp;</p>\n\n<p>Description<br>\n---------------</p>\n\n<p><br>\nTinySOL is a dataset of 2913 samples, each containing a single musical note from one of 14 different instruments:</p>\n\n<ol>\n\t<li>Bass Tuba</li>\n\t<li>French Horn</li>\n\t<li>Trombone</li>\n\t<li>Trumpet in C</li>\n\t<li>Accordion</li>\n\t<li>Contrabass</li>\n\t<li>Violin</li>\n\t<li>Viola</li>\n\t<li>Violoncello</li>\n\t<li>Bassoon</li>\n\t<li>Clarinet in B-flat</li>\n\t<li>Flute</li>\n\t<li>Oboe</li>\n\t<li>Alto Saxophone</li>\n</ol>\n\n<p>&nbsp;</p>\n\n<p>These sounds were originally recorded at Ircam in Paris (France) between 1996 and 1999, as part of a larger project named Studio On Line (SOL). Although SOL contains many combinations of mutes and extended playing techniques, TinySOL purely consists of sounds played in the so-called &quot;ordinary&quot; style, and in absence of mute.<br>\n<br>\nTinySOL can be used for creative purposes insofar at the use complies with the Creative Commons Attribution 4.0 International license (see below).<br>\n<br>\nTinySOL can be used for education and research purposes. In particular, it can be employed as a dataset for training and/or evaluating music information retrieval (MIR) systems, for tasks such as instrument recognition or fundamental frequency estimation. For this purpose, we provide an official 5-fold split of TinySOL. This split has been carefully balanced in terms of instrumentation, pitch range, and dynamics. For the sake of research reproducibility, we encourage users of TinySOL to adopt this split and report their results in terms of average performance across folds.</p>\n\n<p>&nbsp;</p>\n\n<p>Data Files<br>\n--------------</p>\n\n<p>TinySOL contains 2913 audio clips as WAV files, sampled at 44.1&nbsp;kHz, with a single channel (mono), at a bit depth of 16. This is equivalent to the audio quality of a compact disc. Audio clips vary in duration between two and ten seconds.</p>\n\n<p>Every audio file has a file path of the form:<br>\n&lt;FAMILY&gt;/&lt;INSTRUMENT&gt;/ordinario/&lt;INSTR&gt;-ord-&lt;PITCH&gt;-&lt;DYN&gt;-&lt;INSTANCE&gt;-&lt;MISC&gt;.wav</p>\n\n<p><br>\nwhere:</p>\n\n<ul>\n\t<li>&lt;FAMILY&gt; corresponds to the instrument family: &quot;Brass&quot;, &quot;Keyboards&quot; (includes accordion), &quot;Strings&quot;, and &quot;Winds&quot; (i.e., woodwinds).</li>\n\t<li>&lt;INSTRUMENT&gt; is the full name of the instrument.</li>\n\t<li>&quot;ordinario&quot; denotes the ordinary playing technique. This is in contrast with the rest of the SOL dataset, which also encompasses extended playing techniques.</li>\n\t<li>&lt;INSTR&gt; is the abbreviation of the instrument.</li>\n\t<li>&quot;ord&quot; is the abbreviation of &quot;ordinario&quot;.</li>\n\t<li>&lt;PITCH&gt; denotes the pitch of the musical note. This pitch is encoded in the American standard pitch notation: pitch class (C means &quot;do&quot;) followed by pitch octave. According to this convention, A4 has a fundamental frequency of 440 Hz.</li>\n\t<li>&lt;DYN&gt; denotes the intensity dynamics, ranked from pp (pianissimo) to ff (fortissimo).</li>\n\t<li>&lt;INSTANCE&gt; contains additional information, when applicable. For example, for bowed string instruments, the same pitch may sometimes be achieved on different positions and different strings, resulting in small timbre differences. In this case the label &quot;1c&quot;, &quot;2c&quot;, &quot;3c&quot;, or &quot;4c&quot; denotes the string which is being bowed. (The letter c originates from the word &quot;corde&quot;, which means string in French.) By convention, the first string is the one with the highest pitch when played as an open string. Furthermore, on some wind instruments, the same note was played multiple times, e.g. at multiple durations. In this case, we use the label &quot;alt1&quot;, &quot;alt2&quot;, etc. to denote alternative instances of the note. If none of these tags apply, the &lt;INSTANCE&gt; field becomes &quot;N&quot;, which stands for &quot;Not Applicable&quot;.</li>\n\t<li>&lt;MISC&gt; contains additional information, if applicable. In TinySOL, some pitches were never recorded (about 1% of the whole dataset), and thus missing from the chromatic scale. In this case, the &lt;MISC&gt; tag contains a letter &quot;R&quot;, to denote the fact that the corresponding WAV file has been obtained by transforming a different audio clip via some digital frequency transposition (similar to Auto-Tune). The letter &quot;R&quot; stands for &quot;resampled&quot;. Furthermore, some pitches (about 20% of the whole dataset) were slightly out of tune in comparison with the A440 tuning standard. Again, we applied some digital frequency transposition to correct them and put them exactly in tune. The amount of frequency transposition is measured in &quot;cents&quot; of an equal-tempered semitone. The letter &quot;T&quot; stands for &quot;tuned&quot;. Because we employed a high-fidelity algorithm for frequency transposition, and because the amount of digital frequency transposition is small, the timbre of pitch-corrected notes remains faithful to the instrument. If none of these tags apply, the &lt;MISC&gt; field becomes &quot;N&quot;, which stands for &quot;natural&quot;; in this case, the note is distributed exactly as it was recorded in the studio.</li>\n</ul>\n\n<p>For example, &quot;Strings/Violin/ordinario/Vn-ord-D#7-mf-1c-T22d_R100u&quot; corresponds to:</p>\n\n<ul>\n\t<li>a violin sound ;</li>\n\t<li>played in the ordinary playing technique ;</li>\n\t<li>at pitch D#7 (approximately 2489 Hz) ;</li>\n\t<li>with mezzoforte dynamics ;</li>\n\t<li>on the first string ; and</li>\n\t<li>resampled from a D7 by raising pitch by a semitone, i.e. 100 cents (R100u)</li>\n\t<li>lowered by 22 cents (T22d) to match the A440 tuning standard.</li>\n</ul>\n\n<p>&nbsp;</p>\n\n<p>Metadata File<br>\n-------------------</p>\n\n<p>The TinySOL_metadata.csv file contains 2913 rows, one for each audio clip. It can be opened by a text editor or by a spreadsheet software application. It contains 13 columns:</p>\n\n<ol>\n\t<li>Path to the WAV file, in UNIX filesystem format. For Windows compatibility, replace the slashes (&quot;/&quot;) by backslashes (&quot;\\&quot;). Ex: &quot;Brass/BTb/BTb-ord-A#1-ff-N.wav&quot;</li>\n\t<li>Fold ID. Either equal to 0, 1, 2, 3, or 4.</li>\n\t<li>Family. Ex: &quot;Brass&quot;</li>\n\t<li>Instrument abbreviation. Ex: &quot;BTb&quot;</li>\n\t<li>Instrument name in full. Ex: &quot;Bass Tuba&quot;</li>\n\t<li>Technique abbreviation. Always equal to &quot;ord&quot; in the case of TinySOL.</li>\n\t<li>Technique name in full. Always equal to &quot;ordinario&quot; in the case of TinySOL.</li>\n\t<li>Pitch. Ex: &quot;A#1&quot;</li>\n\t<li>Pitch ID in MIDI format. Ex: 34. Integer in the range 0-127.</li>\n\t<li>Dynamics. Ex: &quot;ff&quot;.</li>\n\t<li>Dynamics ID. Integer. pp maps to 0 and ff maps to 4. The higher, the louder.</li>\n\t<li>Instance ID. Integer in the range 0-4</li>\n\t<li>String ID. Equal to 1, 2, 3, 4, or empty if not applicable.</li>\n\t<li>&quot;Needed digital retuning&quot;. TRUE if the file has been pitch-shifted with digital audio effects; FALSE otherwise.</li>\n</ol>\n\n<p>&nbsp;</p>\n\n<p>Conditions of Use<br>\n------------------------</p>\n\n<p>TinySOL was created in 2020 by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien L&eacute;vy, Joshua Fineberg, and Yan Maresz.</p>\n\n<p>TinySOL is a derivative of SOL. We wish to thank Hugues Vinet, Greg Beller, and all coordinators of the Ircam Forum for their authorization to upload TinySOL to Zenodo.</p>\n\n<p>TinySOL is offered free of charge under the terms of the Creative Commons Attribution 4.0 International (CC BY 4.0) license:<br>\nhttps://creativecommons.org/licenses/by/4.0/</p>\n\n<p>The dataset and its contents are made available on an &quot;as is&quot; basis and without warranties of any kind, including without limitation satisfactory quality and conformity, merchantability, fitness for a particular purpose, accuracy or&nbsp;completeness, or absence of errors. Subject to any liability that may not be excluded or limited by law, the authors are&nbsp;not liable for, and expressly exclude&nbsp;all liability for, loss or damage however and whenever caused to anyone by any use of the TinySOL dataset or any part of it.</p>\n\n<p>We encourage TinySOL users to subscribe to the Ircam Forum so that they can have access to larger versions of SOL. While downloading full version of SOL requires premium membership (for a yearly fee), a medium-sized version named OrchideaSOL is made available free of charge to all members. Note, however, that TinySOL is the only subset of SOL which is released under a Creative Commons License. For more information, please visit: https://forum.ircam.fr/</p>\n\n<p>&nbsp;</p>\n\n<p>Versions<br>\n-----------<br>\n1.0 was released on January 31st, 2020.<br>\n2.0 and 3.0 were released the same day, after fixing an issue in the metadata related to file paths.<br>\n4.0 was released on February 7th, 2020. The file structure of the tar.gz file was simplified so as to improve the interoperability with the mirdata Python package.<br>\n5.0 was released on February 23th, 2020. New audio samples were added (from 2478 to 2913) and more details were supplied regarding retuning.<br>\n6.0 was released the same day, after fixing an issue in the metadata related to file paths.</p>\n\n<p>&nbsp;</p>\n\n<p>Feedback<br>\n-------------</p>\n\n<p>Please help us improve TinySOL by sending your feedback to:<br>\ncarmine.cella@berkeley.edu</p>\n\n<p>For issues regarding the metadata encoding, the five-fold split, or the TinySOL module in mirdata, please write to:<br>\nvincent.lostanlen@nyu.edu</p>\n\n<p>In case of a problem, please include as many details as possible.</p>\n\n<p>&nbsp;</p>\n\n<p>&nbsp;</p>",
+    "publication_date": "2020-01-31",
+    "publisher": "Zenodo",
+    "resource_type": {
+      "id": "dataset",
+      "title": {
+        "de": "Datensatz",
+        "en": "Dataset"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": "The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited."
+        },
+        "icon": "cc-by-icon",
+        "id": "cc-by-4.0",
+        "props": {
+          "scheme": "spdx",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+        },
+        "title": {
+          "en": "Creative Commons Attribution 4.0 International"
+        }
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "music information retrieval"
+      },
+      {
+        "subject": "computer music"
+      },
+      {
+        "subject": "audio signal processing"
+      },
+      {
+        "subject": "music cognition"
+      }
+    ],
+    "title": "TinySOL: an audio dataset of isolated musical notes",
+    "version": "6.0"
+  },
+  "parent": {
+    "access": {
+      "owned_by": {
+        "user": "21149"
+      }
+    },
+    "communities": {},
+    "id": "3632192",
+    "pids": {
+      "doi": {
+        "client": "datacite",
+        "identifier": "10.5281/zenodo.3632192",
+        "provider": "datacite"
+      }
+    }
+  },
+  "pids": {
+    "doi": {
+      "client": "datacite",
+      "identifier": "10.5281/zenodo.3685367",
+      "provider": "datacite"
+    },
+    "oai": {
+      "identifier": "oai:zenodo.org:3685367",
+      "provider": "oai"
+    }
+  },
+  "revision_id": 2,
+  "stats": {
+    "all_versions": {
+      "data_volume": 9687578084840.0,
+      "downloads": 20796,
+      "unique_downloads": 13743,
+      "unique_views": 16786,
+      "views": 18026
+    },
+    "this_version": {
+      "data_volume": 7481870318699.0,
+      "downloads": 16202,
+      "unique_downloads": 10961,
+      "unique_views": 10600,
+      "views": 11549
+    }
+  },
+  "status": "published",
+  "swh": {},
+  "updated": "2020-02-26T19:21:00.507949+00:00",
+  "versions": {
+    "index": 6,
+    "is_latest": true
+  }
+}
