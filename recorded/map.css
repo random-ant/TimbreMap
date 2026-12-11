@@ -47,7 +47,14 @@ main { max-width: none; padding-inline: clamp(12px, 2vw, 32px); }
 #map-window {width:100%; height:clamp(140px, calc(100dvh - 480px), 55dvh); overflow:auto; margin-top:.75rem}
 #map-window svg {margin:0; max-width:none; height:auto}
 #path-editor {margin:.45rem 0}
-#path-editor summary,.recording-route circle {cursor:pointer}
+#path-editor summary {
+  width:fit-content; padding:.4rem .85rem; border:1px solid var(--cyan);
+  border-radius:8px; color:var(--cyan); background:var(--plot);
+  font-weight:650; cursor:pointer;
+}
+#path-editor summary:hover, #path-editor[open] summary {color:var(--plot); background:var(--cyan)}
+#path-editor summary:focus-visible {outline:2px solid white; outline-offset:2px}
+.recording-route circle {cursor:pointer}
 #path-editor label {display:inline-block;margin:.6rem .5rem .2rem 0}
 .recording-route path[tabindex] {cursor:grab;touch-action:none}
 #recorded-spectrum {width:100%;height:clamp(48px,8dvh,85px);display:block;background:var(--plot)}

@@ -1,6 +1,26 @@
 # Recorded note map
 
-Open **index.html** in your browser. Keep the `recorded/` and `browser/` folders alongside it for offline playback. Select an instrument and move the concert-pitch slider by semitones. The faint line traces that instrument's recorded notes in ascending pitch order. Faded instrument buttons indicate notes outside the available recordings. Follow pitch auditions the selected instrument as you move the slider.
+Open **index.html** in your browser. Keep the `recorded/` and `browser/` folders alongside it for offline playback.
+
+## How to use the map
+
+| To | Use |
+| --- | --- |
+| Choose instruments | Use the checkboxes under **Instruments**. To isolate a pair, click **Clear selection**, then check the two you want. |
+| Change pitch | Move the **Concert pitch** slider by semitones. With **Follow pitch** checked, the slider also plays the selected instrument. Click a piano key to jump to its pitch and hear all available checked instruments together. |
+| Hear one recording | Click its dot or the play button beside its name. The faint line traces that instrument across pitches. Its dot disappears wherever a recording is unavailable. |
+| Compare at one pitch | **Compare sounds** plays the checked recordings in sequence and crossfades between them. The moving ring tracks the blend between consecutive instruments. |
+| Compare across pitches | **Compare across ranges** plays the available checked instruments together on each note of an ascending major scale. The lowest selected pitched recording sets the tonic. Tonics last twice as long, and the scale goes no higher than E7. |
+| Inspect the map | Adjust **Map zoom** and drag the background to pan. The yellow snare at (0, 0) plays the same unpitched hit throughout. |
+| Follow playback | Watch the **Playback spectrum** to see how estimated energy shifts between low and high frequencies. Use **Stop audio** to end playback. |
+
+### Edit a recording path
+
+1. Choose a pitch where at least two checked instruments have recordings. Open **Edit recording path** and pick different instruments under **From** and **To**.
+2. Drag the diamond to bend the route, or focus it with Tab and use the arrow keys. **Straighten** restores the direct route between the endpoints.
+3. Click a ring to audition one step, or choose **Play 10 steps** to hear the whole route. The steps are evenly spaced along the curve. Each plays a blend of up to three nearby checked recordings, with their percentages shown during playback.
+
+## About the recordings
 
 The grid fits one two-dimensional variational autoencoder to recordings from all 14 TinySOL instruments. One clip represents each instrument and pitch, preferring mezzo-forte, then an unretuned take within that preference. TinySOL includes some pitch-corrected or transposed source files. Each point uses the encoder mean. Instrument labels and MIDI notes select the recordings displayed and do not enter the encoder.
 
@@ -17,10 +37,6 @@ TinySOL was created by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen,
 ### Iowa piano
 
 Piano uses the 86 mezzo-forte Iowa recordings (B0–C8 by source filename). Each note is projected with the saved TinySOL feature scaler and encoder. The browser loads the exported piano coordinates and previews locally. To regenerate them after retraining, put the original AIFFs in `recorded/sources/iowa-piano/mf/`, install the optional Python package `soundfile`, then run `python recorded/import_piano.py`. [University of Iowa piano recording mirror](https://huggingface.co/datasets/sondalex/university-iowa-piano-samples)
-
-## Explore a recording path
-
-Open **Edit recording path**, choose two checked instruments at the current pitch, and drag the diamond to bend the route. Click an individual step or choose **Play 10 steps**. Zoom in and drag the map to inspect nearby instruments.
 
 ## Reading
 

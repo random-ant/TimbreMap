@@ -279,7 +279,7 @@ function updateSelection() {
   el("scale-play").disabled = !sequence.length;
   el("scale-info").textContent = sequence.length
     ? names[sequence[0].pitch % 12] + " major · " + noteName(sequence[0].pitch) + "–" +
-      noteName(sequence.at(-1).pitch) + " · Tonics last two beats."
+      noteName(sequence.at(-1).pitch)
     : "Check a pitched instrument to compare across ranges.";
   render();
 }
