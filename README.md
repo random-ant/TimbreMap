@@ -1,5 +1,17 @@
 # Recorded note map
 
+**[Open the public TimbreMap app](https://random-ant.github.io/TimbreMap/)**
+
+TimbreMap explores how the sound of an instrument changes across its range and how two instruments can sound alike on one note and quite different on another. Each dot represents a recording. Its position reflects how quickly the note starts and how its energy is distributed across frequencies. Use your ears to judge when the distance between dots matches the difference you hear.
+
+## Try a listening experiment
+
+1. Clear the instrument selection, check **Flute** and **Oboe**, and set the pitch to **C4**. Click each dot separately. Which note has the sharper attack? Which sounds brighter once the attack passes?
+2. Choose **Chromatic from current note** and follow the two colored trails. When the dots draw closer or farther apart, stop and use **Compare sounds** at that pitch. Listen for what changed and check where the playback spectrum shows the most energy.
+3. Open **Edit recording path**, choose those instruments as the endpoints, and play all ten steps. Which neighboring steps sound most different to you, even though the steps are equally spaced on the map?
+
+## Offline access
+
 Open **index.html** in your browser. Keep the `recorded/` and `browser/` folders alongside it for offline playback.
 
 ## How to use the map
@@ -37,7 +49,13 @@ TinySOL was created by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen,
 
 ### Iowa piano
 
-Piano uses the 86 mezzo-forte Iowa recordings (B0–C8 by source filename). Each note is projected with the saved TinySOL feature scaler and encoder. The browser loads the exported piano coordinates and previews locally. To regenerate them after retraining, put the original AIFFs in `recorded/sources/iowa-piano/mf/`, install the optional Python package `soundfile`, then run `python recorded/import_piano.py`. [University of Iowa piano recording mirror](https://huggingface.co/datasets/sondalex/university-iowa-piano-samples)
+The piano samples come from the University of Iowa Electronic Music Studios' Musical Instrument Samples collection, obtained via sondalex's Hugging Face mirror. [Original Iowa collection](https://theremin.music.uiowa.edu/MIS.html) and [Piano sample mirror](https://huggingface.co/datasets/sondalex/university-iowa-piano-samples)
+
+The map uses the 86 mezzo-forte Iowa recordings (B0–C8 by source filename). Each note is projected with the saved TinySOL feature scaler and encoder. The browser loads the exported piano coordinates and previews locally. To regenerate them after retraining, put the original AIFFs in `recorded/sources/iowa-piano/mf/`, install the optional Python package `soundfile`, then run `python recorded/import_piano.py`.
+
+### Snare drum
+
+The snare comes from InspectorJ's *Snare Drum, Single Hit, A (H1).wav* on Freesound. The app uses a trimmed, downsampled preview of that single acoustic hit. Its fixed position at (0, 0) gives you a reference as the pitched instruments move. [Original recording by InspectorJ](https://freesound.org/people/InspectorJ/sounds/410514/)
 
 ## Reading
 
