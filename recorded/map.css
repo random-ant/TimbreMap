@@ -44,7 +44,7 @@ main { max-width: none; padding-inline: clamp(12px, 2vw, 32px); }
 #piano .black-key { z-index: 1; width: calc(62% / var(--slots)); height: 62%; background: #18202c; }
 #piano button[aria-current], #piano button:active { background: var(--cyan); box-shadow: inset 0 -4px #20857e; }
 #piano button:focus-visible { outline: 2px solid #dd7924; outline-offset: -3px; }
-#map-window {width:100%; height:clamp(140px, calc(100dvh - 480px), 55dvh); overflow:auto; margin-top:.75rem}
+#map-window {width:100%; height:clamp(140px, calc(100dvh - 480px), 55dvh); overflow:auto}
 #map-window svg {margin:0; max-width:none; height:auto}
 #path-editor {margin:.45rem 0}
 #path-editor summary {
@@ -72,3 +72,11 @@ nav {margin-bottom:6px}
 .masthead h1 {font-size:clamp(1.8rem,3vw,2.8rem)}
 .masthead p {margin-top:4px}
 #piano {height:44px}
+
+.map-frame {position:relative; margin-top:.75rem}
+#resize-grid {
+  position:absolute; right:0; bottom:0; width:28px; height:28px;
+  display:grid; place-items:center; border:1px solid var(--cyan); border-radius:6px 0 0 0;
+  color:var(--cyan); background:var(--panel); cursor:ns-resize; touch-action:none; user-select:none;
+}
+#resize-grid:focus-visible {outline:2px solid white; outline-offset:1px}

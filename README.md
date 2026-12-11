@@ -11,7 +11,7 @@ Open **index.html** in your browser. Keep the `recorded/` and `browser/` folders
 | Hear one recording | Click its dot or the play button beside its name. The faint line traces that instrument across pitches. Its dot disappears wherever a recording is unavailable. |
 | Compare at one pitch | **Compare sounds** plays the checked recordings in sequence and crossfades between them. The moving ring tracks the blend between consecutive instruments. |
 | Compare across pitches | **Compare across ranges** plays the available checked instruments together on each note of an ascending major scale. The lowest selected pitched recording sets the tonic. Tonics last twice as long, and the scale goes no higher than E7. |
-| Inspect the map | Adjust **Map zoom** and drag the background to pan. The yellow snare at (0, 0) plays the same unpitched hit throughout. |
+| Inspect the map | Adjust **Map zoom** and drag the background to pan. Drag the lower-right grip to change the grid height. With the grip focused, use the up/down arrows to resize or Home to restore automatic sizing. The yellow snare at (0, 0) plays the same unpitched hit throughout. |
 | Follow playback | Watch the **Playback spectrum** to see how estimated energy shifts between low and high frequencies. Use **Stop audio** to end playback. |
 
 ### Edit a recording path

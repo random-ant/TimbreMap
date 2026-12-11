@@ -28,8 +28,11 @@
         <p class="hint">Choose two different instruments at this pitch. Drag the diamond to bend the path. Click a step to hear a blend of nearby checked recordings.</p>
       </details>
       <label>Map zoom <input id="map-zoom" type="range" min="1" max="6" step=".25" value="2"> <output id="zoom-level">2&times;</output></label>
-      <span class="hint">Drag the map to pan.</span>
+      <span class="hint">Drag the map to pan or its lower-right corner to resize.</span>
+      <div class="map-frame">
       <div id="map-window" tabindex="0" aria-label="Scrollable instrument map"><svg id="recorded-grid" viewBox="0 0 600 440" role="img" aria-label="Recorded note positions on two fixed VAE axes"></svg></div>
+      <div id="resize-grid" role="separator" tabindex="0" aria-label="Grid height" aria-controls="map-window" aria-orientation="horizontal" aria-valuemin="140" title="Drag to resize. Use arrow keys to adjust or Home to fit.">&#x2195;</div>
+      </div>
       <figure><figcaption>Playback spectrum <small>(estimated band levels)</small></figcaption>
         <canvas id="recorded-spectrum" width="800" height="110" aria-label="Estimated playback spectrum from 40 Hz to 10 kHz"></canvas>
         <div class="limits"><span>40 Hz</span><span>160 Hz</span><span>630 Hz</span><span>2.5 kHz</span><span>10 kHz</span></div>

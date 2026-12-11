@@ -155,11 +155,39 @@ function sizeMapSymbols() {
 el("map-zoom").oninput = e => setZoom(+e.target.value);
 // Reserve room below the map for the full spectrum, including frequency labels.
 const spectrumFigure = el("recorded-spectrum").closest("figure");
+const resizeGrip = el("resize-grid");
+let manualHeight;
+let resizeDrag;
 function fitMapWindow() {
   const top = viewport.getBoundingClientRect().top + window.scrollY;
   const available = document.documentElement.clientHeight - top - spectrumFigure.offsetHeight - 24;
-  viewport.style.height = Math.max(140, available) + "px";
+  const maximum = Math.max(available, document.documentElement.clientHeight, 140);
+  const height = Math.round(Math.max(140, Math.min(manualHeight ?? available, maximum)));
+  viewport.style.height = height + "px";
+  resizeGrip.setAttribute("aria-valuenow", height);
+  resizeGrip.setAttribute("aria-valuemax", Math.ceil(maximum));
+  resizeGrip.setAttribute("aria-valuetext", height + " pixels");
 }
+resizeGrip.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || resizeDrag) return;
+  resizeDrag = {id:event.pointerId, y:event.clientY, height:viewport.offsetHeight};
+  resizeGrip.setPointerCapture(event.pointerId);
+});
+resizeGrip.addEventListener("pointermove", event => {
+  if (resizeDrag?.id !== event.pointerId) return;
+  manualHeight = resizeDrag.height + event.clientY - resizeDrag.y;
+  fitMapWindow();
+});
+resizeGrip.addEventListener("lostpointercapture", () => { resizeDrag = undefined; });
+resizeGrip.addEventListener("keydown", event => {
+  if (event.key === "Home") manualHeight = undefined;
+  else if (event.key === "ArrowUp") manualHeight = viewport.offsetHeight - 16;
+  else if (event.key === "ArrowDown") manualHeight = viewport.offsetHeight + 16;
+  else return;
+  event.preventDefault();
+  fitMapWindow();
+});
+
 fitMapWindow();
 window.addEventListener("resize", fitMapWindow);
 const layoutObserver = new ResizeObserver(fitMapWindow);
