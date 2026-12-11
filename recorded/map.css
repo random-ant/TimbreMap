@@ -44,3 +44,24 @@ main { max-width: none; padding-inline: clamp(12px, 2vw, 32px); }
 #piano .black-key { z-index: 1; width: calc(62% / var(--slots)); height: 62%; background: #18202c; }
 #piano button[aria-current], #piano button:active { background: var(--cyan); box-shadow: inset 0 -4px #20857e; }
 #piano button:focus-visible { outline: 2px solid #dd7924; outline-offset: -3px; }
+#map-window {width:100%; height:clamp(140px, calc(100dvh - 480px), 55dvh); overflow:auto; margin-top:.75rem}
+#map-window svg {margin:0; max-width:none; height:auto}
+#path-editor {margin:.45rem 0}
+#path-editor summary,.recording-route circle {cursor:pointer}
+#path-editor label {display:inline-block;margin:.6rem .5rem .2rem 0}
+.recording-route path[tabindex] {cursor:grab;touch-action:none}
+#recorded-spectrum {width:100%;height:clamp(48px,8dvh,85px);display:block;background:var(--plot)}
+figure {margin:.5rem 0}
+#map-window {cursor:grab; user-select:none; touch-action:none}
+#map-window.panning {cursor:grabbing}
+.recording-route .step-target {r:var(--hit-radius)}
+.recording-route .step-mark {r:var(--step-radius); stroke-width:1.5px; pointer-events:none}
+.recording-route g[role=button]:is(:hover,:focus) .step-mark {fill:white;stroke:white}
+#recorded-grid :is(path,line,circle,.map-names text) {vector-effect:non-scaling-stroke}
+
+main {padding-top:12px}
+nav {margin-bottom:6px}
+.masthead {margin-bottom:8px}
+.masthead h1 {font-size:clamp(1.8rem,3vw,2.8rem)}
+.masthead p {margin-top:4px}
+#piano {height:44px}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Recorded note map · Timbre Map</title>
+  <link rel="stylesheet" href="browser/style.css">
+  <link rel="stylesheet" href="recorded/map.css">
+</head>
+<body><main>
+  <header class="masthead"><div>
+    <h1>Recorded note map<span>.</span></h1>
+    <p>Move through concert pitches to follow each instrument in the learned timbre space.</p>
+  </div></header>
+  <div class="layout">
+    <section class="panel">
+      <div class="pitch-row"><label for="pitch">Concert pitch</label><output id="note" for="pitch"></output></div>
+      <input id="pitch" type="range" step="1" aria-label="Concert pitch">
+      <div class="limits"><span id="low"></span><span id="high"></span></div>
+      <div id="piano-scroll"><div id="piano" role="group" aria-label="Concert pitch piano"></div></div>
+      <button id="sound-compare" type="button">Compare sounds</button>
+      <button id="scale-play" type="button">Compare across ranges</button>
+      <span class="hint" id="scale-info" aria-live="polite"></span>
+      <details id="path-editor"><summary>Edit recording path</summary>
+        <label>From <select id="path-from"></select></label>
+        <label>To <select id="path-to"></select></label>
+        <button id="straighten">Straighten</button><button id="play-path">Play 10 steps</button>
+        <p class="hint">Drag the diamond to bend the path. Click a step to hear a blend of nearby checked recordings.</p>
+      </details>
+      <label>Map zoom <input id="map-zoom" type="range" min="1" max="6" step=".25" value="2"> <output id="zoom-level">2&times;</output></label>
+      <span class="hint">Drag the map to pan.</span>
+      <div id="map-window" tabindex="0" aria-label="Scrollable instrument map"><svg id="recorded-grid" viewBox="0 0 600 440" role="img" aria-label="Recorded note positions on two fixed VAE axes"></svg></div>
+      <figure><figcaption>Playback spectrum <small>(estimated band levels)</small></figcaption>
+        <canvas id="recorded-spectrum" width="800" height="110" aria-label="Estimated playback spectrum from 40 Hz to 10 kHz"></canvas>
+        <div class="limits"><span>40 Hz</span><span>160 Hz</span><span>630 Hz</span><span>2.5 kHz</span><span>10 kHz</span></div>
+      </figure>
+      <p class="hint">Both axes are centered on the recorded snare hit. Select Snare drum to hear the same hit at any pitch. Instruments fade out where a note is unavailable.</p>
+    </section>
+    <section class="panel">
+      <h2>Instruments</h2>
+      <p class="hint">Compare sounds blends recordings at the current pitch. The ring shows their mix: halfway between two dots gives each recording 50% gain. Compare across ranges plays them together on each scale note. Use ▶ to audition an available note.</p>
+      <button id="select-all" type="button">Select all</button>
+      <button id="select-none" type="button">Clear selection</button>
+      <div id="instruments"></div>
+      <label><input type="checkbox" id="follow" checked> Follow pitch</label>
+      <button id="stop" type="button">Stop audio</button>
+      <p id="playing" role="status"></p>
+    </section>
+  </div>
+  <footer>Orchestral and accordion recordings adapted from TinySOL by Carmine-Emanuele Cella, Daniele Ghisi, Vincent Lostanlen, Fabien Lévy, Joshua Fineberg and Yan Maresz. Trimmed and downsampled for playback.
+    <a href="https://zenodo.org/records/3685331">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    Piano previews adapted from University of Iowa Electronic Music Studios, Musical Instrument Samples.
+    <a href="https://huggingface.co/datasets/sondalex/university-iowa-piano-samples">Iowa piano recordings</a>
+    Snare preview adapted from <a href="https://freesound.org/people/InspectorJ/sounds/410514/">Snare Drum, Single Hit, A (H1) by InspectorJ</a> (trimmed and downsampled).
+  </footer>
+  <script src="recorded/notes.js"></script>
+  <script src="recorded/piano-notes.js"></script>
+  <script src="recorded/piano.js"></script>
+  <script src="recorded/snare.js"></script>
+  <script src="browser/path.js"></script>
+  <script src="recorded/spectrum-data.js"></script>
+  <script src="recorded/map.js"></script>
+  <script src="recorded/explorer.js"></script>
+</main></body></html>

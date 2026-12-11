@@ -15,7 +15,7 @@ function curvePoint(start, control, end, progress) {
   });
 }
 
-function samplePath(start, control, end) {
+function samplePath(start, control, end, intervals = PATH_INTERVALS) {
   // Approximate the curve's length with a polyline, then divide that length evenly.
   const samples = [start];
   const distances = [0];
@@ -28,9 +28,10 @@ function samplePath(start, control, end) {
   }
 
   const length = distances.at(-1);
+  if (!length) return { steps: Array(intervals + 1).fill(start), length };
   const steps = [start];
-  for (let step = 1; step < PATH_INTERVALS; step++) {
-    const target = length * step / PATH_INTERVALS;
+  for (let step = 1; step < intervals; step++) {
+    const target = length * step / intervals;
     const next = distances.findIndex(distance => distance >= target);
     const previous = next - 1;
     const progress = (target - distances[previous]) / (distances[next] - distances[previous]);

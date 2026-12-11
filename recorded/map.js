@@ -6,7 +6,14 @@ const slider = el("pitch");
 const player = new Audio();
 const names = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
 const noteName = midi => names[midi % 12] + (Math.floor(midi / 12) - 1);
-const mapNotes = [...recordedNotes, ...pianoNotes];
+// Translate the learned coordinates together so distances and directions are preserved.
+const mapNotes = [...recordedNotes, ...pianoNotes].map(note => ({
+  ...note, xy: note.xy.map((value, axis) => value - snare.xy[axis])
+}));
+const snareHit = {...snare, xy: [0, 0]};
+function noteAt(item, pitch) {
+  return item.hit ?? item.notes.get(pitch);
+}
 const instruments = new Map();
 let selected;
 let playbackId = 0;
@@ -23,6 +30,7 @@ const families = {
   Woodwinds: {ASax:"#50cba1", Bn:"#99d897", ClBb:"#64c8ba", Fl:"#a9e5cd", Ob:"#77c793"},
   Brass: {BTb:"#eda073", Hn:"#f9dda2", Tbn:"#edb563", TpC:"#f3cb79"},
   Strings: {Cb:"#a69ae9", Va:"#c097df", Vc:"#b7a4ed", Vn:"#dbb1e9"},
+  Percussion: {Snr:"#f8ff36"},
   Keyboard: {Pno:"#72bcff"},
   Miscellaneous: {Acc:"#e395a7"},
 };
@@ -38,6 +46,7 @@ for (const note of mapNotes) {
   if (!instruments.has(note.code)) instruments.set(note.code, {name: note.name, notes: new Map()});
   instruments.get(note.code).notes.set(note.pitch, note);
 }
+instruments.set(snare.code, {name: snare.name, notes: new Map(), hit: snareHit});
 const pitches = mapNotes.map(note => note.pitch);
 slider.min = Math.min(...pitches);
 slider.max = Math.max(...pitches);
@@ -48,12 +57,12 @@ el("high").textContent = noteName(+slider.max);
 
 const limits = [0,1].map(axis => {
   const values = mapNotes.map(note => note.xy[axis]);
-  return [Math.min(...values), Math.max(...values)];
+  const radius = Math.max(...values.map(Math.abs));
+  return [-radius, radius];
 });
-const center = limits.map(([lo, hi]) => (lo + hi) / 2);
-const scale = Math.min(510 / (limits[0][1] - limits[0][0]), 365 / (limits[1][1] - limits[1][0]));
-const plotX = x => 300 + (x - center[0]) * scale;
-const plotY = y => 220 - (y - center[1]) * scale;
+const scale = Math.min(255 / limits[0][1], 182.5 / limits[1][1]);
+const plotX = x => 300 + x * scale;
+const plotY = y => 220 - y * scale;
 for (let x = Math.ceil(limits[0][0]); x <= limits[0][1]; x++) {
   svg("line", {x1:plotX(x), x2:plotX(x), y1:18, y2:410});
   svg("text", {x:plotX(x), y:428}).textContent = x;
@@ -72,6 +81,7 @@ const nameLayer = svg("g", {class: "map-names", "pointer-events": "none"});
 let labelFrame;
 
 function placeNames() {
+  const unit = 1 / grid.getScreenCTM().a;
   const occupied = [];
   const visible = [];
   for (const item of instruments.values()) {
@@ -79,7 +89,7 @@ function placeNames() {
     // Read the animated position so labels follow the dots between pitches.
     const transform = new DOMMatrix(getComputedStyle(item.marker).transform);
     const x = transform.e, y = transform.f;
-    occupied.push({left:x-10, right:x+10, top:y-10, bottom:y+10});
+    occupied.push({left:x-7*unit, right:x+7*unit, top:y-7*unit, bottom:y+7*unit});
     visible.push({item, x, y});
   }
   if (blendDot.style.display !== "none") {
@@ -91,7 +101,7 @@ function placeNames() {
     // Search progressively farther from the dot, keeping the whole text box
     // inside the axes and leaving space around every marker and placed name.
     let best;
-    for (let gap = 9; !best && gap < 600; gap += 2) {
+    for (let gap = 7*unit; !best && gap < 600; gap += 2*unit) {
       for (let angle = 0; angle < 24; angle++) {
         const radians = angle * Math.PI / 12;
         const cx = x + Math.cos(radians) * (gap + width / 2);
@@ -124,6 +134,7 @@ function followMovingDots() {
 
 function stop() {
   runId++;
+  el("play-path").textContent = "Play 10 steps";
   scalePlaying = false;
   comparingSounds = false;
   comparisonAbort?.abort();
@@ -154,15 +165,19 @@ async function playClip(code) {
   const id = playbackId;
   selected = code;
   render();
-  const note = instruments.get(code).notes.get(+slider.value);
+  const note = noteAt(instruments.get(code), +slider.value);
   if (!note) {
     el("playing").textContent = instruments.get(code).name + " has no recording at " + noteName(+slider.value) + ".";
     return;
   }
+  player.dataset.file = note.file;
   player.src = "recorded/audio/" + note.file;
   try {
     await player.play();
-    if (id === playbackId) el("playing").textContent = note.name + " · " + noteName(note.pitch) + " · " + note.dynamic;
+    if (id === playbackId) {
+      el("playing").textContent = note === snareHit ? "Snare drum (unpitched)" :
+        [note.name, noteName(note.pitch), note.dynamic].join(" \u00b7 ");
+    }
   } catch {
     if (id === playbackId) {
       stop();
@@ -172,6 +187,7 @@ async function playClip(code) {
 }
 
 function render() {
+  window.refreshRecordingPath?.();
   const pitch = +slider.value;
   highlightKey(pitch);
   el("note").textContent = noteName(pitch);
@@ -181,7 +197,7 @@ function render() {
   trajectory.setAttribute("stroke", active?.color ?? "var(--cyan)");
   trajectory.setAttribute("d", active?.checkbox.checked && active.notes.has(pitch) ? active.path : "");
   for (const [code, item] of instruments) {
-    const note = item.notes.get(pitch);
+    const note = noteAt(item, pitch);
     const visible = item.checkbox.checked && Boolean(note);
     item.mapName.style.display = visible ? "" : "none";
     item.button.disabled = !visible;
@@ -227,7 +243,7 @@ function addInstrument(code, color) {
   const caption = document.createElement("span");
   caption.textContent = code + " · " + item.name;
   const range = document.createElement("small");
-  range.textContent = noteName(ordered[0].pitch) + "–" + noteName(ordered.at(-1).pitch);
+  range.textContent = item.hit ? "Unpitched, fixed at (0, 0)" : noteName(ordered[0].pitch) + "–" + noteName(ordered.at(-1).pitch);
   caption.append(range);
   item.button.style.setProperty("--ink", color);
   item.button.addEventListener("click", () => audition(code));
@@ -264,7 +280,7 @@ function updateSelection() {
   el("scale-info").textContent = sequence.length
     ? names[sequence[0].pitch % 12] + " major · " + noteName(sequence[0].pitch) + "–" +
       noteName(sequence.at(-1).pitch) + " · Tonics last two beats."
-    : "Check an instrument to compare its range.";
+    : "Check a pitched instrument to compare across ranges.";
   render();
 }
 
@@ -279,15 +295,16 @@ const majorDegrees = [0, 2, 4, 5, 7, 9, 11];
 function comparisonSequence() {
   const voices = Object.values(families).flatMap(Object.keys)
     .filter(code => instruments.get(code).checkbox.checked);
-  if (!voices.length) return [];
+  
   const available = voices.flatMap(code => [...instruments.get(code).notes.keys()]);
+  if (!available.length) return [];
   const tonic = Math.min(...available);
   const end = Math.min(100, Math.max(...available)); // E7 ceiling
   const sequence = [];
   for (let pitch = tonic; pitch <= end; pitch++) {
     if (!majorDegrees.includes((pitch - tonic) % 12)) continue;
     const notes = notesAt(pitch);
-    if (notes.length) sequence.push({pitch, notes});
+    if (notes.some(note => note !== snareHit)) sequence.push({pitch, notes});
   }
   return sequence;
 }
@@ -295,7 +312,7 @@ function comparisonSequence() {
 function notesAt(pitch) {
   return Object.values(families).flatMap(Object.keys)
     .filter(code => instruments.get(code).checkbox.checked)
-    .map(code => instruments.get(code).notes.get(pitch))
+    .map(code => noteAt(instruments.get(code), pitch))
     .filter(Boolean);
 }
 
@@ -314,6 +331,7 @@ async function preparePlayers(notes, signal) {
     signal.addEventListener("abort", cancel, {once: true});
     audio.oncanplay = () => finish();
     audio.onerror = () => finish(new Error("Recording unavailable"));
+    audio.dataset.file = note.file;
     audio.preload = "auto";
     audio.src = "recorded/audio/" + note.file;
     audio.load();
